@@ -20,8 +20,6 @@ for p in entrada:
     corpo = {
         "pedido_id": p["pedido_id"],
         "valor_total": float(p["valor_total"]),
-        # BUG: o contrato (OpenAPI) exige PELO MENOS um item em 'itens', e aqui
-        # a lista vai vazia. A API recusa com 422 antes de gravar qualquer coisa.
         "itens": [],
     }
     resposta = httpx.post(PEDIDO + "/pedidos", params={"modo": "async"}, json=corpo, timeout=10)

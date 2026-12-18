@@ -30,37 +30,27 @@ dois fora do git. O que o chamado cria fica no schema `chamados` do banco; cada
 
 ## Os três do Júnior
 
-| | O chamado | O que há por trás | O que o `abrir()` cria |
-|---|---|---|---|
-| `j1` | O parceiro não recebeu o aviso | o reenvio assina com o segredo errado (401) | `chamados.avisos_pendentes` |
-| `j2` | A API de pedidos recusa a nossa carga | o corpo vai sem `itens` (422, o contrato) | `chamados.pedidos_entrada` |
-| `j3` | O faturamento da plataforma não bate | há um evento por item, e a soma conta o pedido várias vezes | `chamados.eventos_itens` |
-
-A conferência reprova também quem resolve estragando (o j1 com a assinatura
-errada, o j2 com item inválido, o j3 ainda inflado).
+| | O chamado | De |
+|---|---|---|
+| `j1` | O parceiro não recebeu o aviso | Rita, do time de Integrações |
+| `j2` | A API de pedidos recusa a nossa carga | Caio, da migração de um sistema antigo |
+| `j3` | O faturamento da plataforma não bate | Bianca, de Dados & BI |
 
 ## Os três do Pleno
 
-| | O chamado | O que há por trás | O que o `abrir()` cria |
-|---|---|---|---|
-| `p1` | A fila de avisos entope numa mensagem ruim | o `try` cobre o lote todo: uma mensagem presa segura as de trás (head-of-line); falta dead-letter | `chamados.fila_avisos` |
-| `p2` | O mesmo pedido foi cobrado duas vezes | o consumidor não é idempotente: conta cada retentativa (mesmo `evento_id`) | `chamados.pagamentos_evento` |
-| `p3` | O consumidor novo parou de ler os pedidos antigos | lê `payload["cupom"]` e estoura na v1 (sem o campo): falta compatibilidade | `chamados.eventos_versao` |
-
-A conferência reprova também quem resolve estragando (o `p1` que engole a
-mensagem ruim em vez de guardá-la, o `p2` com `DISTINCT *` que não junta as
-retentativas, o `p3` que ignora o cupom novo da v2).
+| | O chamado | De |
+|---|---|---|
+| `p1` | A fila de avisos entope numa mensagem ruim | Marina, do time de Integrações |
+| `p2` | O mesmo pedido foi cobrado duas vezes | Otávio, do Financeiro |
+| `p3` | O consumidor novo parou de ler os pedidos antigos | Lívia, da Plataforma de Dados |
 
 ## Os três do Sênior
 
-| | O chamado | O que há por trás | O que o `abrir()` cria |
-|---|---|---|---|
-| `s1` | Alguns pedidos nunca chegaram ao lake | publicação fora da transação (outbox): eventos perdidos e um duplicado; falta reconciliar de forma idempotente | `chamados.pedidos_fonte`, `chamados.outbox_evento` |
-| `s2` | O lote martela o estoque que já caiu | retry sem disjuntor: N × tentativas num serviço fora; falta circuit breaker | `chamados.lote_reservas` (e põe o estoque fora do ar) |
-| `s3` | Dado fora do contrato chegou até o relatório | o lake aceita tudo: falta o gate que valida o contrato do evento | `chamados.eventos_contrato` |
-
-A conferência reprova também quem resolve estragando (o `s1` que entrega sem
-deduplicar, o `s2` sem o disjuntor, o `s3` que valida só um campo).
+| | O chamado | De |
+|---|---|---|
+| `s1` | Alguns pedidos nunca chegaram ao lake | Rafael, da Plataforma de Dados |
+| `s2` | O lote martela o estoque que já caiu | Pedro, do plantão (SRE) |
+| `s3` | Dado fora do contrato chegou até o relatório | Dani, de Qualidade de Dados |
 
 O `s2` desliga o estoque de verdade no `abrir()` e o religa no `desfazer()`:
 o chamado não deixa nenhum serviço fora do ar depois de fechado.

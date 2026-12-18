@@ -17,9 +17,6 @@ bd.executar("CREATE TABLE chamados.quarentena_contrato (payload jsonb NOT NULL, 
 eventos = bd.consulta("SELECT payload FROM chamados.eventos_contrato ORDER BY id")
 for e in eventos:
     d = e["payload"]
-    # BUG: nenhuma verificacao de contrato. Todo evento vai direto para o lake,
-    # inclusive os que estao fora do contrato (valor negativo, sem pedido_id,
-    # versao desconhecida). O dado ruim contamina o relatorio.
     bd.executar("INSERT INTO chamados.lake_contrato (pedido_id, valor, versao, cupom) VALUES (%s, %s, %s, %s)",
                 (d.get("pedido_id"), d.get("valor"), d.get("versao"), d.get("cupom")))
 print("Eventos gravados no lake (sem conferir): %d" % len(eventos))

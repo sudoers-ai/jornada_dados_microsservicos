@@ -16,8 +16,6 @@ bd.executar("""CREATE TABLE chamados.lake_versao (
 eventos = bd.consulta("SELECT payload FROM chamados.eventos_versao ORDER BY id")
 for e in eventos:
     d = e["payload"]
-    # BUG: assume que todo evento tem 'cupom'. Os eventos v1 (antigos) nao tem,
-    # e payload["cupom"] estoura com KeyError: os pedidos antigos nao entram.
     cupom = d["cupom"]
     bd.executar("""INSERT INTO chamados.lake_versao (pedido_id, valor, cupom) VALUES (%s, %s, %s)
                    ON CONFLICT (pedido_id) DO UPDATE SET valor = EXCLUDED.valor, cupom = EXCLUDED.cupom""",

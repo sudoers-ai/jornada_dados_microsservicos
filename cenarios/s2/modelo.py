@@ -21,8 +21,6 @@ chamadas = 0
 lote = bd.consulta("SELECT pedido_id, sku, quantidade FROM chamados.lote_reservas ORDER BY pedido_id")
 for item in lote:
     ok = False
-    # BUG: tenta cada item 3 vezes, sem disjuntor. Com o estoque fora do ar,
-    # isso martela o servico (3 x N chamadas) em vez de desistir rapido.
     for _tentativa in range(3):
         try:
             chamadas += 1

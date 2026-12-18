@@ -20,9 +20,6 @@ bd.executar("""CREATE TABLE IF NOT EXISTS chamados.avisos_saida (
 
 fila = bd.consulta("SELECT pedido_id, valor_total FROM chamados.fila_avisos ORDER BY ordem")
 
-# BUG: um unico try para o lote inteiro. A mensagem ruim (valor_total nulo)
-# estoura em float(None), o laco morre AQUI e as mensagens depois dela nunca
-# saem. A fila entope: uma mensagem presa segura todas as de tras.
 for m in fila:
     corpo = json.dumps({"pedido_id": m["pedido_id"], "status": "concluido",
                         "valor_total": float(m["valor_total"])})

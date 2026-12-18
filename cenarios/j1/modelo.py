@@ -16,8 +16,6 @@ import httpx
 from liga.nucleo import PARCEIRO
 from servicos.comum import bd
 
-# BUG: este nao e o segredo que a Liga usa para assinar os webhooks.
-# Por isso o parceiro recusa todos os avisos com 401.
 SEGREDO = "senha-que-estava-no-chat"
 
 

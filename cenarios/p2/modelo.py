@@ -14,8 +14,6 @@ bd.executar("CREATE TABLE chamados.cobrancas_dedup (pedido_id text, valor numeri
 bd.executar("DROP TABLE IF EXISTS chamados.cobranca_total")
 bd.executar("CREATE TABLE chamados.cobranca_total (total numeric NOT NULL, cobrancas int NOT NULL)")
 
-# BUG: uma cobranca por LINHA, sem deduplicar pelo evento_id. As retentativas
-# (mesmo evento_id, so muda a tentativa) viram cobranca de novo e inflam o total.
 eventos = bd.consulta("SELECT evento_id, pedido_id, valor FROM chamados.pagamentos_evento ORDER BY evento_id, tentativa")
 for e in eventos:
     bd.executar("INSERT INTO chamados.cobrancas_dedup (pedido_id, valor) VALUES (%s, %s)",
