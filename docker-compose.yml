@@ -24,7 +24,7 @@ name: jornada_dados_microsservicos
 services:
 
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: microsservicos_dados
     # popula o volume 'momento' com os dados congelados da Liga e encerra
     command: ["true"]
@@ -81,7 +81,7 @@ services:
     networks: [microsservicos_net]
 
   pedido:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_pedido
     environment:
       TZ: America/Sao_Paulo
@@ -116,7 +116,7 @@ services:
     networks: [microsservicos_net]
 
   pagamento:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_pagamento
     environment:
       TZ: America/Sao_Paulo
@@ -151,7 +151,7 @@ services:
     networks: [microsservicos_net]
 
   estoque:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_estoque
     environment:
       TZ: America/Sao_Paulo
@@ -184,7 +184,7 @@ services:
     networks: [microsservicos_net]
 
   parceiro:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_parceiro
     environment:
       TZ: America/Sao_Paulo
@@ -217,7 +217,7 @@ services:
     networks: [microsservicos_net]
 
   plataforma:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_plataforma
     environment:
       TZ: America/Sao_Paulo
@@ -252,7 +252,7 @@ services:
     networks: [microsservicos_net]
 
   lab:
-    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_lab
     # roda com o SEU usuario: os arquivos que ele grava em /app (a pasta
     # chamados/) continuam seus, mesmo com UID != 1000 (ex.: runner do GitHub)
@@ -271,7 +271,7 @@ services:
       ESTOQUE_URL: http://estoque:8000
       PARCEIRO_URL: http://parceiro:8000
       PLATAFORMA_URL: http://plataforma:8000
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
       LIGA_MOMENTO_DIR: /momento
     command: ["sleep", "infinity"]
     volumes:
