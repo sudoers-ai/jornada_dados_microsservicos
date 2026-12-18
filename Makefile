@@ -129,7 +129,7 @@ testar-docs:     ## (manutencao) sentinela da familia + links, comandos e numero
 	@python3 tests/conferir_docs.py
 
 # -------------------------------------------------------- provas (publico/privado)
-testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@$(LAB) tests/testar_trilha.py --so-reprova
 	@$(LAB) tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
