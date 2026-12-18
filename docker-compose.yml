@@ -254,6 +254,9 @@ services:
   lab:
     image: ghcr.io/sudoers-ai/liga-base:${FAMILIA}
     container_name: microsservicos_lab
+    # roda com o SEU usuario: os arquivos que ele grava em /app (a pasta
+    # chamados/) continuam seus, mesmo com UID != 1000 (ex.: runner do GitHub)
+    user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres

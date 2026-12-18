@@ -23,6 +23,11 @@ LIGA_CMD_MOMENTO   := $(DC) exec -T lab python -m liga.momento qual
 LIGA_CMD_CONFERIR  := $(DC) exec -T lab python -m liga.momento conferir
 include liga.mk
 
+# o lab roda com o SEU usuario: os arquivos que ele grava em /app (a pasta
+# chamados/, o .cenarios.json) continuam seus, mesmo com UID != 1000 (ex.: runner)
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 
