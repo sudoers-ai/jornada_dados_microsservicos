@@ -69,7 +69,7 @@ dizer a causa. Você investiga e, se travar, pede uma dica.
 make cenarios            # a lista
 make cenario c=j1        # abre um chamado (cria o problema de verdade)
 make rodar f=chamados/j1.py   # roda o seu script
-make dica c=j1           # a proxima dica (sao 3)
+make dica c=j1           # a próxima dica (são 3)
 make conferir c=j1       # resolveu? sem estragar o resto?
 make cenario c=0         # desfaz os chamados abertos
 ```
@@ -95,6 +95,17 @@ depois. Veja [cenarios/README.md](cenarios/README.md) e
 
 Os fluxos usam pedidos de valores fixos e sementes estáveis. A conferência é a
 mesma para todo mundo: não há nada para baixar que mude de um dia para o outro.
+
+## 📺 Recursos complementares
+
+As aulas do canal [@TalkSudoers](https://www.youtube.com/@TalkSudoers) complementam esta
+disciplina. Nem toda etapa tem uma aula dedicada; cada roteiro aponta os vídeos da sua. A
+lista completa:
+
+**Jornada Engenheiro de Dados**
+- [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=39) — etapa 3
+- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=36) — etapa 3
+- [A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w&amp;list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&amp;index=6) — etapas 5 e 8
 
 ## 📚 Mais
 
