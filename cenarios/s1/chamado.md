@@ -1,6 +1,6 @@
 # Alguns pedidos nunca chegaram ao lake
 
-**De:** Rafael, da Plataforma de Dados
+**De:** Mariana, da Plataforma de Dados
 
 > O faturamento no lake está **abaixo** do transacional, e descobri por quê:
 > alguns pedidos foram gravados, mas o evento para a plataforma **nunca saiu**

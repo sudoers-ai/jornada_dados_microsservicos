@@ -37,11 +37,15 @@ def zerar():
 
 
 def main():
+    so_reprova = "--so-reprova" in sys.argv
     zerar()
     for n, nome, _, _ in ETAPAS:
         if conferiu(n):
             print("%s❌ a prova da etapa %d passa ANTES de a etapa ser feita%s" % (R, n, F))
             return 1
+        if so_reprova:
+            print("%s✅ etapa %d: %s (reprova sem nada feito)%s" % (V, n, nome, F), flush=True)
+            continue
         if not aplicar(n, conferir_depois=False):
             print("%s❌ o gabarito da etapa %d (%s) falhou%s" % (R, n, nome, F))
             return 1
@@ -50,7 +54,10 @@ def main():
             return 1
         print("%s✅ etapa %d: %s (vermelha antes, verde depois)%s" % (V, n, nome, F), flush=True)
     print()
-    print("%s✅ trilha completa: as %d etapas passaram do zero.%s" % (V, len(ETAPAS), F))
+    if so_reprova:
+        print("%s✅ as %d etapas reprovam sem nada feito.%s" % (V, len(ETAPAS), F))
+    else:
+        print("%s✅ trilha completa: as %d etapas passaram do zero.%s" % (V, len(ETAPAS), F))
     return 0
 
 

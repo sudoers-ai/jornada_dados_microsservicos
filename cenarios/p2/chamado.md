@@ -1,6 +1,6 @@
 # O mesmo pedido foi cobrado duas vezes
 
-**De:** Otávio, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > O relatório de cobranças veio **maior do que a venda real**. A fila de
 > pagamentos entrega "pelo menos uma vez" (`at-least-once`): quando há uma

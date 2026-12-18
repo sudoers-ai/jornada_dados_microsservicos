@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """s2: o lote martela o estoque que ja caiu; falta um disjuntor (circuit breaker)."""
+from gerador import extensao_microsservicos as ext
 from liga.cenarios import Recusa
 from servicos.comum import bd
 
-LOTE = [("sr-1", "LIVRO", 1), ("sr-2", "CANECA", 2), ("sr-3", "CAMISETA", 1),
-        ("sr-4", "CADERNO", 3), ("sr-5", "CANETA", 5), ("sr-6", "ADESIVO", 2),
-        ("sr-7", "BONE", 1), ("sr-8", "MOCHILA", 1)]
+# os produtos do lote vem do catalogo do momento da Liga (os 8 primeiros)
+_QTDS = [1, 2, 1, 3, 5, 2, 1, 1]
+LOTE = [("sr-%d" % (i + 1), p["sku"], _QTDS[i]) for i, p in enumerate(ext.catalogo_curso())]
 LIMITE_CHAMADAS = 3        # com o disjuntor, poucas chamadas bastam para desistir
 
 

@@ -1,6 +1,6 @@
 # Dado fora do contrato chegou até o relatório
 
-**De:** Dani, de Qualidade de Dados
+**De:** Gabriela, de Governança
 
 > O relatório da diretoria saiu com número errado, e a origem foi um **evento
 > fora do contrato** que entrou no lake: um pedido com valor negativo, outro

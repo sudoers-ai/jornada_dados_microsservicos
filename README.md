@@ -27,17 +27,29 @@ A loja da Liga é feita de serviços pequenos, cada um dono do seu dado:
 Entre eles, um **Kafka** de um nó só (KRaft, sem Zookeeper) carrega os eventos,
 e um **PostgreSQL** guarda o schema de cada serviço.
 
-## 🚀 Comece aqui
+## 🚀 Instalar
+
+Você vai precisar do Docker aberto. Só isso.
 
 ```bash
-make verificar      # confere Docker, portas (9600-9619) e memoria
-make subir          # sobe tudo (build na primeira vez) e espera ficar pronto
+make verificar      # confere Docker, portas (9600-9619) e memória
+make instalar       # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir          # liga tudo e deixa o ambiente pronto com os dados da Liga
 make status         # onde eu parei?
 ```
 
-Depois, siga a trilha: [trilha/01_os_limites/README.md](trilha/01_os_limites/README.md).
+Pronto. Comece pela primeira pasta da trilha:
+[trilha/01_os_limites/README.md](trilha/01_os_limites/README.md).
 
 > **Windows?** Use o WSL2. O passo a passo está em [docs/windows.md](docs/windows.md).
+>
+> Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
+**Requisitos:** cabe numa máquina de **8 GB** de RAM (em uso: ~2,5 GB, com o
+Kafka, o Postgres e os seis serviços) e pede **~2 GB de disco** para as imagens
+da Jornada (baixadas uma vez só).
 
 ## 🧭 A trilha (o passo a passo)
 
@@ -93,8 +105,11 @@ depois. Veja [cenarios/README.md](cenarios/README.md) e
 
 ## 💾 Dados iguais em qualquer máquina
 
-Os fluxos usam pedidos de valores fixos e sementes estáveis. A conferência é a
-mesma para todo mundo: não há nada para baixar que mude de um dia para o outro.
+O catálogo de produtos e os clientes dos pedidos vêm do **momento** congelado da
+Liga (`v1-padrao-2026-09`: os 200 produtos e os 500 clientes do universo), que
+chega imutável na imagem `liga-dados`. Os fluxos usam pedidos de valores fixos e
+sementes estáveis. A conferência é a mesma para todo mundo: não há nada para
+baixar que mude de um dia para o outro.
 
 ## 📺 Recursos complementares
 

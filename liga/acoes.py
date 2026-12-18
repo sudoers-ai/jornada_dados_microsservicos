@@ -11,12 +11,48 @@ a resposta e o numero que a etapa pede, e que o aluno grava em respostas/eN.txt.
 """
 import time
 import uuid
+import zlib
 
 import httpx
 
+from gerador import extensao_microsservicos as ext
 from liga.nucleo import ESTOQUE, PAGAMENTO, PARCEIRO, PEDIDO, PLATAFORMA
 from servicos.comum import bd, eventos
 from servicos.comum.assinatura import assinar
+
+# O catalogo de produtos e os clientes dos pedidos vem do MOMENTO da Liga
+# (lidos de /momento pela extensao; nunca inventados aqui). Carregados sob
+# demanda, para nao exigir o momento so para importar este modulo.
+_CAT = _CLI = None
+
+
+def _catalogo():
+    global _CAT
+    if _CAT is None:
+        _CAT = ext.catalogo_curso()
+    return _CAT
+
+
+def _clientes():
+    global _CLI
+    if _CLI is None:
+        _CLI = ext.clientes_curso()
+    return _CLI
+
+
+def _pos(chave, n):
+    # posicao estavel (deterministica entre maquinas) a partir do id do pedido
+    return zlib.crc32(chave.encode("utf-8")) % n
+
+
+def _itens_de(pid):
+    cat = _catalogo()
+    return [{"sku": cat[_pos(pid, len(cat))]["sku"], "quantidade": 1}]
+
+
+def _cliente_de(pid):
+    cli = _clientes()
+    return cli[_pos(pid, len(cli))]["id"]
 
 LOTES = {
     1: [("e1-01", 120.0), ("e1-02", 130.0), ("e1-03", 140.0)],
@@ -31,7 +67,9 @@ EVENTO_E5 = "e5-evento-fixo"
 
 
 def _novo(pid, valor, modo, cupom=None):
-    corpo = {"pedido_id": pid, "valor_total": valor, "itens": [{"sku": "LIVRO", "quantidade": 1}]}
+    # o produto (SKU) e o cliente vem do catalogo do momento da Liga
+    corpo = {"pedido_id": pid, "valor_total": valor, "itens": _itens_de(pid),
+             "cliente_id": _cliente_de(pid)}
     if cupom is not None:
         corpo["cupom"] = cupom
     return httpx.post(PEDIDO + "/pedidos", params={"modo": modo}, json=corpo, timeout=10)

@@ -1,6 +1,6 @@
 # O consumidor novo parou de ler os pedidos antigos
 
-**De:** Lívia, da Plataforma de Dados
+**De:** Mariana, da Plataforma de Dados
 
 > A Liga acrescentou o campo `cupom` ao evento de pedido (é a **versão 2**).
 > Eu atualizei o meu consumidor (`chamados/p3.py`) para ler o cupom, mas agora

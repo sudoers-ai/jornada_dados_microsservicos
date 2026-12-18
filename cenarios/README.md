@@ -32,25 +32,25 @@ dois fora do git. O que o chamado cria fica no schema `chamados` do banco; cada
 
 | | O chamado | De |
 |---|---|---|
-| `j1` | O parceiro não recebeu o aviso | Rita, do time de Integrações |
-| `j2` | A API de pedidos recusa a nossa carga | Caio, da migração de um sistema antigo |
+| `j1` | O parceiro não recebeu o aviso | Mariana, da Plataforma de Dados |
+| `j2` | A API de pedidos recusa a nossa carga | Mariana, da Plataforma de Dados |
 | `j3` | O faturamento da plataforma não bate | Bianca, de Dados & BI |
 
 ## Os três do Pleno
 
 | | O chamado | De |
 |---|---|---|
-| `p1` | A fila de avisos entope numa mensagem ruim | Marina, do time de Integrações |
-| `p2` | O mesmo pedido foi cobrado duas vezes | Otávio, do Financeiro |
-| `p3` | O consumidor novo parou de ler os pedidos antigos | Lívia, da Plataforma de Dados |
+| `p1` | A fila de avisos entope numa mensagem ruim | Mariana, da Plataforma de Dados |
+| `p2` | O mesmo pedido foi cobrado duas vezes | Rafaela, da Controladoria |
+| `p3` | O consumidor novo parou de ler os pedidos antigos | Mariana, da Plataforma de Dados |
 
 ## Os três do Sênior
 
 | | O chamado | De |
 |---|---|---|
-| `s1` | Alguns pedidos nunca chegaram ao lake | Rafael, da Plataforma de Dados |
-| `s2` | O lote martela o estoque que já caiu | Pedro, do plantão (SRE) |
-| `s3` | Dado fora do contrato chegou até o relatório | Dani, de Qualidade de Dados |
+| `s1` | Alguns pedidos nunca chegaram ao lake | Mariana, da Plataforma de Dados |
+| `s2` | O lote martela o estoque que já caiu | Paulo, da Logística |
+| `s3` | Dado fora do contrato chegou até o relatório | Gabriela, de Governança |
 
 O `s2` desliga o estoque de verdade no `abrir()` e o religa no `desfazer()`:
 o chamado não deixa nenhum serviço fora do ar depois de fechado.

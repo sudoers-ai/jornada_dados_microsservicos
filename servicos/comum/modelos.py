@@ -16,6 +16,7 @@ class NovoPedido(BaseModel):
     valor_total: float = Field(gt=0)
     itens: List[Item] = Field(min_length=1)
     cupom: Optional[str] = None            # campo novo (etapa 6): opcional, compativel
+    cliente_id: Optional[int] = None       # o cliente do pedido, do catalogo da Liga (momento)
 
 
 class Cobranca(BaseModel):

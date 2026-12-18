@@ -10,12 +10,25 @@ SHELL := /bin/bash
 DC    := docker compose
 LAB   := $(DC) exec -T lab python
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado.
+# Esta disciplina NAO carrega o momento no Postgres (cada servico e dono do
+# seu schema): o catalogo (200 produtos) e os 500 clientes vem imutaveis na
+# imagem liga-dados, num volume so-leitura, e o lab so os LE. Por isso o
+# "banco" do liga.mk aponta para o servico liga-dados, e o momento e lido e
+# conferido por liga.momento, no container lab.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(DC) exec -T lab python -m liga.momento qual
+LIGA_CMD_CONFERIR  := $(DC) exec -T lab python -m liga.momento conferir
+include liga.mk
+
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 
-.PHONY: ajuda verificar subir status derruba limpar logs consertar diagnostico enderecos psql \
+.PHONY: ajuda verificar instalar subir status derruba limpar logs consertar diagnostico enderecos psql \
         conferir passo responder gabarito progresso cenario dica cenarios rodar \
-        testar-trilha testar-cenarios testar-docs
+        testar-trilha testar-cenarios testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -29,8 +42,7 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe os servicos (build na primeira vez) e espera ficarem prontos
-	$(DC) build
+subir: .liga.lock liga-aviso  ## sobe os servicos (ja instalados) e espera ficarem prontos
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
@@ -112,5 +124,18 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(LAB) tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
-testar-docs:     ## (manutencao) confere links, comandos e numeros da documentacao (sem Docker)
+testar-docs:     ## (manutencao) sentinela da familia + links, comandos e numeros da documentacao
+	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@$(LAB) tests/testar_trilha.py --so-reprova
+	@$(LAB) tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@$(LAB) tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(LAB) tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

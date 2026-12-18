@@ -1,6 +1,6 @@
 # A API de pedidos recusa a nossa carga
 
-**De:** Caio, da migração de um sistema antigo
+**De:** Mariana, da Plataforma de Dados
 
 > Estou subindo para a API de pedidos uma leva de compras que veio de um sistema
 > legado (tabela `chamados.pedidos_entrada`). O meu script `chamados/j2.py`

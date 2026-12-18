@@ -34,8 +34,11 @@ def arquivos(ext):
                 yield os.path.relpath(os.path.join(base, n), RAIZ)
 
 
-# alvos do Makefile
-alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+# alvos do Makefile (e do liga.mk incluido: instalar, atualizar, etc.)
+_mkfiles = ["Makefile"] + [f for f in ("liga.mk",) if os.path.isfile(os.path.join(RAIZ, f))]
+alvos = set()
+for _mk in _mkfiles:
+    alvos |= set(re.findall(r"^([a-zA-Z0-9_-]+):", ler(_mk), re.M))
 # etapas: as pastas da trilha
 pastas_trilha = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha"))
                        if os.path.isdir(os.path.join(RAIZ, "trilha", d)))

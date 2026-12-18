@@ -45,7 +45,7 @@ def preparar_schema():
     bd.executar("CREATE SCHEMA IF NOT EXISTS pedido")
     bd.executar("""CREATE TABLE IF NOT EXISTS pedido.pedido (
         pedido_id text PRIMARY KEY, status text NOT NULL, valor_total numeric NOT NULL,
-        cupom text, itens jsonb NOT NULL, versao int NOT NULL DEFAULT 1,
+        cupom text, cliente_id bigint, itens jsonb NOT NULL, versao int NOT NULL DEFAULT 1,
         criado_em timestamptz NOT NULL DEFAULT now())""")
     # a OUTBOX: o evento nasce na MESMA transacao do pedido. Nunca ha pedido sem evento.
     bd.executar("""CREATE TABLE IF NOT EXISTS pedido.outbox (
@@ -143,7 +143,7 @@ def laco_consumidor():
                 continue
             dado = eventos.ler(msg)
             pid = dado["pedido_id"]
-            linha = bd.consulta("SELECT status, valor_total, cupom, versao FROM pedido.pedido WHERE pedido_id = %s", (pid,))
+            linha = bd.consulta("SELECT status, valor_total, cupom, cliente_id, versao FROM pedido.pedido WHERE pedido_id = %s", (pid,))
             if linha and linha[0]["status"] != "concluido":
                 p = linha[0]
                 con = bd.transacao()
@@ -153,7 +153,8 @@ def laco_consumidor():
                     cur.execute("INSERT INTO pedido.outbox (evento_id, topico, chave, payload) VALUES (%s,%s,%s,%s)",
                                 (str(uuid.uuid4()), eventos.PLATAFORMA, pid, json.dumps({
                                     "evento_id": str(uuid.uuid4()), "pedido_id": pid, "status": "concluido",
-                                    "valor_total": float(p["valor_total"]), "cupom": p["cupom"], "versao": p["versao"]})))
+                                    "valor_total": float(p["valor_total"]), "cupom": p["cupom"],
+                                    "cliente_id": p["cliente_id"], "versao": p["versao"]})))
                     con.commit()
                 finally:
                     con.close()
@@ -216,13 +217,13 @@ def _sincrono(p, itens):
                 httpx.delete(URLS["estoque"] + "/reservas/" + p.pedido_id, timeout=TIMEOUT)
             except httpx.HTTPError:
                 pass
-        bd.executar("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, itens, versao)
-            VALUES (%s, 'falhou', %s, %s, %s, 1) ON CONFLICT (pedido_id) DO UPDATE SET status = 'falhou'""",
-            (p.pedido_id, p.valor_total, p.cupom, itens))
+        bd.executar("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, cliente_id, itens, versao)
+            VALUES (%s, 'falhou', %s, %s, %s, %s, 1) ON CONFLICT (pedido_id) DO UPDATE SET status = 'falhou'""",
+            (p.pedido_id, p.valor_total, p.cupom, p.cliente_id, itens))
         raise HTTPException(status_code=502, detail="a compra falhou: %s" % e)
-    bd.executar("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, itens, versao)
-        VALUES (%s, 'concluido', %s, %s, %s, 1) ON CONFLICT (pedido_id) DO UPDATE SET status = 'concluido'""",
-        (p.pedido_id, p.valor_total, p.cupom, itens))
+    bd.executar("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, cliente_id, itens, versao)
+        VALUES (%s, 'concluido', %s, %s, %s, %s, 1) ON CONFLICT (pedido_id) DO UPDATE SET status = 'concluido'""",
+        (p.pedido_id, p.valor_total, p.cupom, p.cliente_id, itens))
     notificar_parceiro(p.pedido_id, p.valor_total)
     return {"pedido_id": p.pedido_id, "status": "concluido"}
 
@@ -234,9 +235,9 @@ def _assincrono(p, itens):
     con = bd.transacao()
     try:
         cur = con.cursor()
-        cur.execute("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, itens, versao)
-            VALUES (%s, 'recebido', %s, %s, %s, %s) ON CONFLICT (pedido_id) DO NOTHING""",
-            (p.pedido_id, p.valor_total, p.cupom, itens, versao))
+        cur.execute("""INSERT INTO pedido.pedido (pedido_id, status, valor_total, cupom, cliente_id, itens, versao)
+            VALUES (%s, 'recebido', %s, %s, %s, %s, %s) ON CONFLICT (pedido_id) DO NOTHING""",
+            (p.pedido_id, p.valor_total, p.cupom, p.cliente_id, itens, versao))
         cur.execute("INSERT INTO pedido.outbox (evento_id, topico, chave, payload) VALUES (%s,%s,%s,%s)",
             (str(uuid.uuid4()), eventos.PAGAMENTOS, p.pedido_id, json.dumps({
                 "evento_id": str(uuid.uuid4()), "pedido_id": p.pedido_id,

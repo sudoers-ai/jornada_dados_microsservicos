@@ -1,6 +1,6 @@
 # O parceiro não recebeu o aviso
 
-**De:** Rita, do time de Integrações
+**De:** Mariana, da Plataforma de Dados
 
 > O parceiro de logística reclamou que **parou de receber os avisos** de pedido
 > concluído desde ontem. Eu separei os avisos que ficaram para trás na tabela

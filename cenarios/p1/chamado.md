@@ -1,6 +1,6 @@
 # A fila de avisos entope quando chega uma mensagem ruim
 
-**De:** Marina, do time de Integrações
+**De:** Mariana, da Plataforma de Dados
 
 > O reenvio de avisos ao parceiro **para no meio** desde que entrou uma leva
 > nova na fila (`chamados.fila_avisos`). O parceiro recebe os primeiros e
