@@ -1,0 +1,107 @@
+# 🛰️ Liga Sudoers — Microsserviços e integração por API e eventos
+
+> Disciplina **DE 10** da Jornada de Dados · MBA Data Engineering & AI Data Platforms · Módulo 3
+>
+> O pedido da Liga chama **estoque**, **pagamento** e **entrega** em fila. O
+> pagamento cai, e ninguém compra nada. Nesta disciplina você aprende a quebrar
+> esse acoplamento: contratos, eventos, webhooks assinados, idempotência,
+> versão de esquema, resiliência e a outbox que leva o dado do serviço à
+> plataforma.
+
+Repositório **autocontido** e **100% Docker**: não depende de nenhum outro
+repositório no ar. Você não instala nada na máquina além do Docker.
+
+## 🗺️ O cenário
+
+A loja da Liga é feita de serviços pequenos, cada um dono do seu dado:
+
+| Serviço | O que faz | Porta (OpenAPI) |
+|---|---|---|
+| `pedido` | recebe a compra e orquestra o resto | http://localhost:9601/docs |
+| `pagamento` | cobra (síncrono e por evento) | http://localhost:9602/docs |
+| `estoque` | reserva os itens | http://localhost:9603/docs |
+| `parceiro` | o parceiro externo, recebe o aviso assinado | http://localhost:9604/docs |
+| `plataforma` | consome os eventos e grava no lake | http://localhost:9605/docs |
+
+Entre eles, um **Kafka** de um nó só (KRaft, sem Zookeeper) carrega os eventos,
+e um **PostgreSQL** guarda o schema de cada serviço.
+
+## 🚀 Comece aqui
+
+```bash
+make verificar      # confere Docker, portas (9600-9619) e memoria
+make subir          # sobe tudo (build na primeira vez) e espera ficar pronto
+make status         # onde eu parei?
+```
+
+Depois, siga a trilha: [trilha/01_os_limites/README.md](trilha/01_os_limites/README.md).
+
+> **Windows?** Use o WSL2. O passo a passo está em [docs/windows.md](docs/windows.md).
+
+## 🧭 A trilha (o passo a passo)
+
+Oito etapas. As duas primeiras montam e reproduzem o problema (são **extras**,
+não contam na nota); as seis seguintes constroem as soluções e **contam**.
+
+| Etapa | O que você vê | Conta? | A prova |
+|---|---|---|---|
+| 1 | [Os limites entre serviços](trilha/01_os_limites/README.md) | extra | `make conferir e=1` |
+| 2 | [A cascata](trilha/02_a_cascata/README.md) | extra | `make conferir e=2` |
+| 3 | [Assíncrono: o pedido vira evento](trilha/03_assincrono/README.md) | ✅ | `make conferir e=3` |
+| 4 | [Webhooks assinados](trilha/04_webhooks/README.md) | ✅ | `make conferir e=4` |
+| 5 | [Duplicado e fora de ordem](trilha/05_idempotencia/README.md) | ✅ | `make conferir e=5` |
+| 6 | [Versão de esquema](trilha/06_versao_de_esquema/README.md) | ✅ | `make conferir e=6` |
+| 7 | [Resiliência](trilha/07_resiliencia/README.md) | ✅ | `make conferir e=7` |
+| 8 | [Do serviço ao dado: a outbox](trilha/08_do_servico_ao_dado/README.md) | ✅ | `make conferir e=8` |
+
+Em cada etapa você **lê** o código do serviço, **roda** o fluxo (`make passo e=N`),
+**grava** a sua resposta (`make responder e=N r=...`) e **confere**
+(`make conferir e=N`). Travou? `make gabarito e=N` roda o fluxo e grava a
+resposta por você.
+
+## 🚨 Os chamados do dia a dia
+
+Terminada a trilha, chegam os chamados: alguém da Liga relata um problema, sem
+dizer a causa. Você investiga e, se travar, pede uma dica.
+
+```bash
+make cenarios            # a lista
+make cenario c=j1        # abre um chamado (cria o problema de verdade)
+make rodar f=chamados/j1.py   # roda o seu script
+make dica c=j1           # a proxima dica (sao 3)
+make conferir c=j1       # resolveu? sem estragar o resto?
+make cenario c=0         # desfaz os chamados abertos
+```
+
+Começa pelo nível 🟢 **Júnior** (j1 a j3). Os níveis 🟡 Pleno e 🔴 Sênior chegam
+depois. Veja [cenarios/README.md](cenarios/README.md) e
+[desafios/desafios.md](desafios/desafios.md).
+
+## 🧰 Todos os comandos
+
+`make ajuda` lista tudo. Os principais estão em [docs/comandos.md](docs/comandos.md).
+
+| Comando | O que faz |
+|---|---|
+| `make subir` / `make derruba` / `make limpar` | sobe / para / apaga o ambiente |
+| `make status` / `make progresso` | onde eu parei / o placar |
+| `make conferir e=N` | a prova de uma etapa |
+| `make passo e=N` / `make responder e=N r=...` / `make gabarito e=N` | rodar / responder / destravar |
+| `make cenario` / `make dica` / `make conferir c=` / `make rodar` | os chamados |
+| `make psql` / `make logs s=` / `make diagnostico` | banco / logs / diagnóstico |
+
+## 💾 Dados iguais em qualquer máquina
+
+Os fluxos usam pedidos de valores fixos e sementes estáveis. A conferência é a
+mesma para todo mundo: não há nada para baixar que mude de um dia para o outro.
+
+## 📚 Mais
+
+- [docs/glossario.md](docs/glossario.md) — os termos (síncrono, evento, outbox, idempotência...)
+- [docs/faq.md](docs/faq.md) — o que mais trava e como sair
+- [docs/perfis.md](docs/perfis.md) — por onde cada perfil pode começar
+- [docs/checklist.md](docs/checklist.md) — a lista de quem mantém o repositório
+
+> A Liga Sudoers é o universo das disciplinas da Jornada. As moedas, os níveis e
+> os prazos ficam no app (a Jornada); este repositório só sabe de etapas e
+> chamados.

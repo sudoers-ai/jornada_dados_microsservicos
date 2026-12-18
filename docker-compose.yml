@@ -1,0 +1,276 @@
+# ==========================================================================
+# Liga Sudoers - Microsservicos e integracao por API e eventos
+#
+#   postgres     o banco: cada servico e dono do SEU schema (pedido, pagamento,
+#                estoque, parceiro, plataforma)
+#   kafka        um no so (KRaft, sem Zookeeper): a fila de eventos
+#   pedido       FastAPI: recebe o pedido e orquestra a compra
+#   pagamento    FastAPI: cobra (sincrono) e consome eventos de pagamento
+#   estoque      FastAPI: reserva o estoque
+#   parceiro     FastAPI: o parceiro externo, que recebe o aviso assinado
+#   plataforma   FastAPI: consome os eventos e grava na plataforma de dados
+#   lab          a caixa de ferramentas: onde rodam make conferir, gabarito e os testes
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1), na faixa 9600-9619.
+# Todos os servicos Python usam a MESMA imagem (um build so).
+# ==========================================================================
+name: jornada_dados_microsservicos
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ms_postgres
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: liga
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-9606}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sudoers -d liga"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [ms_net]
+
+  kafka:
+    image: apache/kafka:3.7.1
+    container_name: ms_kafka
+    environment:
+      TZ: America/Sao_Paulo
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_NUM_PARTITIONS: 1
+      CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
+      # um no de aula: 512 MB de heap bastam e cabem numa maquina de 8 GB
+      KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+    ports:
+      - "127.0.0.1:9607:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [ms_net]
+
+  pedido:
+    build: ./ferramentas
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_pedido
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: uvicorn servicos.pedido.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_PEDIDO:-9601}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ms_net]
+
+  pagamento:
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_pagamento
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: uvicorn servicos.pagamento.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_PAGAMENTO:-9602}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ms_net]
+
+  estoque:
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_estoque
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: uvicorn servicos.estoque.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_ESTOQUE:-9603}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ms_net]
+
+  parceiro:
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_parceiro
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: uvicorn servicos.parceiro.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_PARCEIRO:-9604}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ms_net]
+
+  plataforma:
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_plataforma
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: uvicorn servicos.plataforma.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_PLATAFORMA:-9605}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ms_net]
+
+  lab:
+    image: jornada_dados_microsservicos/ferramentas
+    container_name: ms_lab
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga
+      PYTHONPATH: /app
+      KAFKA_BROKER: kafka:9092
+      WEBHOOK_SEGREDO: segredo-da-liga
+      PEDIDO_URL: http://pedido:8000
+      PAGAMENTO_URL: http://pagamento:8000
+      ESTOQUE_URL: http://estoque:8000
+      PARCEIRO_URL: http://parceiro:8000
+      PLATAFORMA_URL: http://plataforma:8000
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks: [ms_net]
+
+networks:
+  ms_net:
+    name: jornada_dados_microsservicos_net
+
+volumes:
+  pgdata:

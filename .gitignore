@@ -1,0 +1,7 @@
+.env
+respostas/
+chamados/
+.cenarios.json
+__pycache__/
+*.pyc
+saida/
