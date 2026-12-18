@@ -1,6 +1,7 @@
 # 🛰️ Liga Sudoers — Microsserviços e integração por API e eventos
+<!-- JORNADA_NOME: pendente -->
 
-> Disciplina **DE 10** da Jornada de Dados · MBA Data Engineering & AI Data Platforms · Módulo 3
+> Parte da **Jornada de Dados** · Módulo 3
 >
 > O pedido da Liga chama **estoque**, **pagamento** e **entrega** em fila. O
 > pagamento cai, e ninguém compra nada. Nesta disciplina você aprende a quebrar
@@ -102,6 +103,6 @@ mesma para todo mundo: não há nada para baixar que mude de um dia para o outro
 - [docs/perfis.md](docs/perfis.md) — por onde cada perfil pode começar
 - [docs/checklist.md](docs/checklist.md) — a lista de quem mantém o repositório
 
-> A Liga Sudoers é o universo das disciplinas da Jornada. As moedas, os níveis e
-> os prazos ficam no app (a Jornada); este repositório só sabe de etapas e
-> chamados.
+> A Liga Sudoers é o universo das disciplinas da Jornada. Os tokens de
+> conhecimento, os níveis e os prazos ficam no app (a Jornada); este
+> repositório só sabe de etapas e chamados.

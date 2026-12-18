@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." && . scripts/comum.sh
 LIMITE=240
-for c in ms_postgres ms_kafka ms_pedido ms_pagamento ms_estoque ms_parceiro ms_plataforma; do
+for c in microsservicos_postgres microsservicos_kafka microsservicos_pedido microsservicos_pagamento microsservicos_estoque microsservicos_parceiro microsservicos_plataforma; do
   inicio=$(date +%s)
   while true; do
     e=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$c" 2>/dev/null) || e=""

@@ -25,7 +25,7 @@ dois fora do git. O que o chamado cria fica no schema `chamados` do banco; cada
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o problema não foi criado.
 * **A conferência prova de verdade:** o j1 confirma com o próprio parceiro que o aviso chegou; o j2, que o pedido entrou na API.
 * **A última linha diz o que falta,** em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior

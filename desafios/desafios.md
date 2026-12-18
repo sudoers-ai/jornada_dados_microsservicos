@@ -30,4 +30,4 @@ Chegam depois. Prévia dos temas:
 - 🔴 **O pedido existe, e o estoque não sabe** — a garantia de que todo pedido vira evento (outbox).
 
 Quem estuda por conta própria usa os chamados sem código de abertura, sem prazo
-e sem moedas. Na turma, quem abre cada nível é o Cogno.
+e sem tokens de conhecimento. Na turma, quem abre cada nível é o Cogno.

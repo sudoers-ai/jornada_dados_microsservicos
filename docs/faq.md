@@ -31,4 +31,4 @@ pagamento estava desligado, ele cobra quando voltar.
 Use o WSL2. O passo a passo está em [windows.md](windows.md).
 
 **Pedir uma dica tira nota?**
-Não. Dica tira **moedas** (no app), não nota. E a primeira é de graça.
+Não. Dica tira **tokens de conhecimento** (no app), não nota. E a primeira é de graça.

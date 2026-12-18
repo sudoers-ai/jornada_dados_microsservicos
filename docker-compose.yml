@@ -21,7 +21,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: ms_postgres
+    container_name: microsservicos_postgres
     environment:
       TZ: America/Sao_Paulo
       POSTGRES_USER: sudoers
@@ -36,11 +36,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   kafka:
     image: apache/kafka:3.7.1
-    container_name: ms_kafka
+    container_name: microsservicos_kafka
     environment:
       TZ: America/Sao_Paulo
       KAFKA_NODE_ID: 1
@@ -60,18 +60,18 @@ services:
       # um no de aula: 512 MB de heap bastam e cabem numa maquina de 8 GB
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
     ports:
-      - "127.0.0.1:9607:9092"
+      - "127.0.0.1:${PORTA_KAFKA:-9607}:9092"
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
       interval: 10s
       timeout: 10s
       retries: 30
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   pedido:
     build: ./ferramentas
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_pedido
+    container_name: microsservicos_pedido
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -102,11 +102,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   pagamento:
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_pagamento
+    container_name: microsservicos_pagamento
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -137,11 +137,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   estoque:
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_estoque
+    container_name: microsservicos_estoque
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -170,11 +170,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   parceiro:
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_parceiro
+    container_name: microsservicos_parceiro
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -203,11 +203,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   plataforma:
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_plataforma
+    container_name: microsservicos_plataforma
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -238,11 +238,11 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
   lab:
     image: jornada_dados_microsservicos/ferramentas
-    container_name: ms_lab
+    container_name: microsservicos_lab
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -266,10 +266,10 @@ services:
         condition: service_healthy
       kafka:
         condition: service_healthy
-    networks: [ms_net]
+    networks: [microsservicos_net]
 
 networks:
-  ms_net:
+  microsservicos_net:
     name: jornada_dados_microsservicos_net
 
 volumes:

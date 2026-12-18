@@ -67,7 +67,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
 
 psql:        ## abre o psql no banco (saia com \q)
-	@docker exec -it ms_postgres psql -U sudoers -d liga
+	@docker exec -it microsservicos_postgres psql -U sudoers -d liga
 
 # ---------------------------------------------------------------- provas
 conferir:    ## confere uma etapa (make conferir e=3), todas (make conferir) ou um chamado (make conferir c=j1)

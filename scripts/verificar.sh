@@ -38,12 +38,12 @@ conferir_porta() {
     echo "       Abra o arquivo .env e troque $variavel=$porta por outra (faixa 9600-9619)"
   else ok "porta $porta livre ($nome)"; fi
 }
-conferir_porta "pedido"     "${PORTA_PEDIDO:-9601}"     ms_pedido     PORTA_PEDIDO
-conferir_porta "pagamento"  "${PORTA_PAGAMENTO:-9602}"  ms_pagamento  PORTA_PAGAMENTO
-conferir_porta "estoque"    "${PORTA_ESTOQUE:-9603}"    ms_estoque    PORTA_ESTOQUE
-conferir_porta "parceiro"   "${PORTA_PARCEIRO:-9604}"   ms_parceiro   PORTA_PARCEIRO
-conferir_porta "plataforma" "${PORTA_PLATAFORMA:-9605}" ms_plataforma PORTA_PLATAFORMA
-conferir_porta "postgres"   "${PORTA_POSTGRES:-9606}"   ms_postgres   PORTA_POSTGRES
+conferir_porta "pedido"     "${PORTA_PEDIDO:-9601}"     microsservicos_pedido     PORTA_PEDIDO
+conferir_porta "pagamento"  "${PORTA_PAGAMENTO:-9602}"  microsservicos_pagamento  PORTA_PAGAMENTO
+conferir_porta "estoque"    "${PORTA_ESTOQUE:-9603}"    microsservicos_estoque    PORTA_ESTOQUE
+conferir_porta "parceiro"   "${PORTA_PARCEIRO:-9604}"   microsservicos_parceiro   PORTA_PARCEIRO
+conferir_porta "plataforma" "${PORTA_PLATAFORMA:-9605}" microsservicos_plataforma PORTA_PLATAFORMA
+conferir_porta "postgres"   "${PORTA_POSTGRES:-9606}"   microsservicos_postgres   PORTA_POSTGRES
 
 mem_kb=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)
 mem_gb=$(( mem_kb / 1024 / 1024 / 1024 ))
