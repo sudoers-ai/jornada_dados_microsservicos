@@ -134,7 +134,7 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada
 	@$(LAB) tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@$(LAB) tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
