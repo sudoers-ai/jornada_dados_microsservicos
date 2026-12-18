@@ -17,10 +17,12 @@ o `pedido` grava "recebido" e **publica um evento** numa fila (Kafka). Devolve
 aprova, publica de volta — e aí o pedido vira "concluído". A loja aceita a
 compra mesmo com o pagamento fora: ele cobra depois.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Streaming (Jornada Engenheiro de Dados)](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39)
-- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36)
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak) — corte rápido
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

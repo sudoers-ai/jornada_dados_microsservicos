@@ -1,0 +1,5 @@
+# A familia de imagens e o momento da Liga que esta disciplina usa.
+# Versionado: todos na mesma turma veem exatamente as mesmas imagens e os
+# mesmos dados. Trocar aqui e so com "make atualizar".
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

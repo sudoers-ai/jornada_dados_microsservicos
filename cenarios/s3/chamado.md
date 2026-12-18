@@ -1,6 +1,6 @@
 # Dado fora do contrato chegou até o relatório
 
-**De:** Dani, de Qualidade de Dados
+**De:** Gabriela, de Governança
 
 > O relatório da diretoria saiu com número errado, e a origem foi um **evento
 > fora do contrato** que entrou no lake: um pedido com valor negativo, outro
@@ -24,3 +24,11 @@ entrou.
 É o **gate de qualidade** na fronteira entre o serviço e a plataforma: o
 contrato do evento (campos obrigatórios, tipos e faixas) vira uma verificação,
 e o dado que não respeita o contrato não contamina o lake.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+<!-- videos:fim -->

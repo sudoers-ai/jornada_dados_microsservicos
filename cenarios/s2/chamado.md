@@ -1,6 +1,6 @@
 # O lote martela o estoque que já caiu
 
-**De:** Pedro, do plantão (SRE)
+**De:** Paulo, da Logística
 
 > O estoque caiu de madrugada, e o lote de reservas (`chamados.lote_reservas`)
 > ficou **batendo nele sem parar** — cada item tentado várias vezes, horas a fio,

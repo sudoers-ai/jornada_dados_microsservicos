@@ -5,3 +5,4 @@ chamados/
 __pycache__/
 *.pyc
 saida/
+.liga.lock

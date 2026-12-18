@@ -15,11 +15,12 @@ from servicos.comum import bd
 bd.executar("""CREATE TABLE IF NOT EXISTS chamados.pedidos_enviados (
     pedido_id text PRIMARY KEY, status_http int NOT NULL)""")
 
-entrada = bd.consulta("SELECT pedido_id, valor_total, sku, quantidade FROM chamados.pedidos_entrada ORDER BY pedido_id")
+entrada = bd.consulta("SELECT pedido_id, valor_total, sku, quantidade, cliente_id FROM chamados.pedidos_entrada ORDER BY pedido_id")
 for p in entrada:
     corpo = {
         "pedido_id": p["pedido_id"],
         "valor_total": float(p["valor_total"]),
+        "cliente_id": p["cliente_id"],
         "itens": [],
     }
     resposta = httpx.post(PEDIDO + "/pedidos", params={"modo": "async"}, json=corpo, timeout=10)

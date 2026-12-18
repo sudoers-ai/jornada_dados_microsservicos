@@ -26,7 +26,8 @@ def preparar_schema():
     bd.executar("CREATE SCHEMA IF NOT EXISTS plataforma")
     bd.executar("""CREATE TABLE IF NOT EXISTS plataforma.pedidos (
         pedido_id text PRIMARY KEY, status text NOT NULL, valor_total numeric NOT NULL,
-        cupom text, versao int NOT NULL DEFAULT 1, recebido_em timestamptz NOT NULL DEFAULT now())""")
+        cupom text, cliente_id bigint, versao int NOT NULL DEFAULT 1,
+        recebido_em timestamptz NOT NULL DEFAULT now())""")
     bd.executar("""CREATE TABLE IF NOT EXISTS plataforma.processados (
         evento_id text PRIMARY KEY, recebido_em timestamptz NOT NULL DEFAULT now())""")
     bd.executar("""CREATE TABLE IF NOT EXISTS plataforma.esquemas (
@@ -40,11 +41,11 @@ def preparar_schema():
 
 def gravar(dado):
     """Le o evento em qualquer versao: a v1 nao tem 'cupom', e tudo bem."""
-    bd.executar("""INSERT INTO plataforma.pedidos (pedido_id, status, valor_total, cupom, versao)
-                   VALUES (%s, %s, %s, %s, %s)
+    bd.executar("""INSERT INTO plataforma.pedidos (pedido_id, status, valor_total, cupom, cliente_id, versao)
+                   VALUES (%s, %s, %s, %s, %s, %s)
                    ON CONFLICT (pedido_id) DO UPDATE SET status = EXCLUDED.status""",
                 (dado["pedido_id"], dado["status"], dado["valor_total"],
-                 dado.get("cupom"), dado.get("versao", 1)))
+                 dado.get("cupom"), dado.get("cliente_id"), dado.get("versao", 1)))
 
 
 def laco_consumidor():

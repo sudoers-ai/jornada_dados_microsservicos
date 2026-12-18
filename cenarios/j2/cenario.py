@@ -4,22 +4,29 @@ import uuid
 
 import httpx
 
+from gerador import extensao_microsservicos as ext
 from liga.cenarios import Recusa
 from liga.nucleo import PEDIDO
 from servicos.comum import bd
 
-LINHAS = [(130.0, "LIVRO", 1), (80.0, "CANECA", 2), (210.0, "CAMISETA", 3)]
+# os produtos (SKU) e os clientes da carga vem do catalogo do momento da Liga
+_CAT = ext.catalogo_curso()
+_CLI = ext.clientes_curso()
+QTDS = [1, 2, 3]
+VALORES = [130.0, 80.0, 210.0]
+LINHAS = [(VALORES[i], _CAT[i]["sku"], QTDS[i], _CLI[i]["id"]) for i in range(3)]
 
 
 def abrir():
     bd.executar("CREATE SCHEMA IF NOT EXISTS chamados")
     bd.executar("DROP TABLE IF EXISTS chamados.pedidos_entrada, chamados.pedidos_enviados")
     bd.executar("""CREATE TABLE chamados.pedidos_entrada (
-        pedido_id text PRIMARY KEY, valor_total numeric NOT NULL, sku text NOT NULL, quantidade int NOT NULL)""")
+        pedido_id text PRIMARY KEY, valor_total numeric NOT NULL, sku text NOT NULL,
+        quantidade int NOT NULL, cliente_id bigint NOT NULL)""")
     lote = uuid.uuid4().hex[:6]
-    for i, (v, sku, q) in enumerate(LINHAS, 1):
-        bd.executar("INSERT INTO chamados.pedidos_entrada (pedido_id, valor_total, sku, quantidade) "
-                    "VALUES (%s, %s, %s, %s)", ("jc-%s-%d" % (lote, i), v, sku, q))
+    for i, (v, sku, q, cli) in enumerate(LINHAS, 1):
+        bd.executar("INSERT INTO chamados.pedidos_entrada (pedido_id, valor_total, sku, quantidade, cliente_id) "
+                    "VALUES (%s, %s, %s, %s, %s)", ("jc-%s-%d" % (lote, i), v, sku, q, cli))
 
 
 def desfazer():

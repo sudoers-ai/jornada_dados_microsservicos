@@ -27,17 +27,29 @@ A loja da Liga é feita de serviços pequenos, cada um dono do seu dado:
 Entre eles, um **Kafka** de um nó só (KRaft, sem Zookeeper) carrega os eventos,
 e um **PostgreSQL** guarda o schema de cada serviço.
 
-## 🚀 Comece aqui
+## 🚀 Instalar
+
+Você vai precisar do Docker aberto. Só isso.
 
 ```bash
-make verificar      # confere Docker, portas (9600-9619) e memoria
-make subir          # sobe tudo (build na primeira vez) e espera ficar pronto
+make verificar      # confere Docker, portas (9600-9619) e memória
+make instalar       # baixa as ferramentas prontas da Jornada (só na primeira vez)
+make subir          # liga tudo e deixa o ambiente pronto com os dados da Liga
 make status         # onde eu parei?
 ```
 
-Depois, siga a trilha: [trilha/01_os_limites/README.md](trilha/01_os_limites/README.md).
+Pronto. Comece pela primeira pasta da trilha:
+[trilha/01_os_limites/README.md](trilha/01_os_limites/README.md).
 
 > **Windows?** Use o WSL2. O passo a passo está em [docs/windows.md](docs/windows.md).
+>
+> Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+> quiser atualizar, feche os desafios abertos e rode `make atualizar`.
+
+**Requisitos:** cabe numa máquina de **8 GB** de RAM (em uso: ~2,5 GB, com o
+Kafka, o Postgres e os seis serviços) e pede **~2 GB de disco** para as imagens
+da Jornada (baixadas uma vez só).
 
 ## 🧭 A trilha (o passo a passo)
 
@@ -93,19 +105,42 @@ depois. Veja [cenarios/README.md](cenarios/README.md) e
 
 ## 💾 Dados iguais em qualquer máquina
 
-Os fluxos usam pedidos de valores fixos e sementes estáveis. A conferência é a
-mesma para todo mundo: não há nada para baixar que mude de um dia para o outro.
+O catálogo de produtos e os clientes dos pedidos vêm do **momento** congelado da
+Liga (`v1-padrao-2026-09`: os 200 produtos e os 500 clientes do universo), que
+chega imutável na imagem `liga-dados`. Os fluxos usam pedidos de valores fixos e
+sementes estáveis. A conferência é a mesma para todo mundo: não há nada para
+baixar que mude de um dia para o outro.
 
 ## 📺 Recursos complementares
 
 As aulas do canal [@TalkSudoers](https://www.youtube.com/@TalkSudoers) complementam esta
-disciplina. Nem toda etapa tem uma aula dedicada; cada roteiro aponta os vídeos da sua. A
-lista completa:
+disciplina. Nem toda etapa tem uma aula dedicada; cada roteiro mostra os vídeos da sua. Aqui
+ficam os cortes de apoio e as aulas para aprofundar.
 
-**Jornada Engenheiro de Dados**
-- [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=39) — etapa 3
-- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=36) — etapa 3
-- [A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w&amp;list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&amp;index=6) — etapas 5 e 8
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre integração entre serviços, contratos e eventos.
+
+**Integração, contratos e eventos**
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**Eventos e tempo real**
+
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
+<!-- videos:fim aprofundar -->
 
 ## 📚 Mais
 

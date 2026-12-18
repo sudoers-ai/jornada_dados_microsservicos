@@ -1,6 +1,8 @@
 # ==========================================================================
 # Liga Sudoers - Microsservicos e integracao por API e eventos
 #
+#   liga-dados   imagem SO de dados: entrega o MOMENTO congelado da Liga (os
+#                200 produtos e os 500 clientes do universo) num volume e sai
 #   postgres     o banco: cada servico e dono do SEU schema (pedido, pagamento,
 #                estoque, parceiro, plataforma)
 #   kafka        um no so (KRaft, sem Zookeeper): a fila de eventos
@@ -9,18 +11,28 @@
 #   estoque      FastAPI: reserva o estoque
 #   parceiro     FastAPI: o parceiro externo, que recebe o aviso assinado
 #   plataforma   FastAPI: consome os eventos e grava na plataforma de dados
-#   lab          a caixa de ferramentas: onde rodam make conferir, gabarito e os testes
+#   lab          a caixa de ferramentas: onde rodam make conferir, gabarito e os testes;
+#                e quem le o catalogo de produtos e os clientes do momento (/momento)
 #
+# Imagens da FAMILIA da Jornada, travadas em liga.versao: um unico build para
+# todos os servicos Python (liga-base), o Postgres e o Kafka na versao da familia.
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1), na faixa 9600-9619.
-# Todos os servicos Python usam a MESMA imagem (um build so).
 # ==========================================================================
 name: jornada_dados_microsservicos
 
 services:
 
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: microsservicos_dados
+    # popula o volume 'momento' com os dados congelados da Liga e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
+
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     container_name: microsservicos_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -39,7 +51,7 @@ services:
     networks: [microsservicos_net]
 
   kafka:
-    image: apache/kafka:3.7.1
+    image: apache/kafka:3.9.0
     container_name: microsservicos_kafka
     environment:
       TZ: America/Sao_Paulo
@@ -69,8 +81,7 @@ services:
     networks: [microsservicos_net]
 
   pedido:
-    build: ./ferramentas
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_pedido
     environment:
       TZ: America/Sao_Paulo
@@ -105,7 +116,7 @@ services:
     networks: [microsservicos_net]
 
   pagamento:
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_pagamento
     environment:
       TZ: America/Sao_Paulo
@@ -140,7 +151,7 @@ services:
     networks: [microsservicos_net]
 
   estoque:
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_estoque
     environment:
       TZ: America/Sao_Paulo
@@ -173,7 +184,7 @@ services:
     networks: [microsservicos_net]
 
   parceiro:
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_parceiro
     environment:
       TZ: America/Sao_Paulo
@@ -206,7 +217,7 @@ services:
     networks: [microsservicos_net]
 
   plataforma:
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_plataforma
     environment:
       TZ: America/Sao_Paulo
@@ -241,8 +252,11 @@ services:
     networks: [microsservicos_net]
 
   lab:
-    image: jornada_dados_microsservicos/ferramentas
+    image: ghcr.io/sudoers-ai/liga-base:${FAMILIA:-2027.1}
     container_name: microsservicos_lab
+    # roda com o SEU usuario: os arquivos que ele grava em /app (a pasta
+    # chamados/) continuam seus, mesmo com UID != 1000 (ex.: runner do GitHub)
+    user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PGHOST: postgres
@@ -257,11 +271,16 @@ services:
       ESTOQUE_URL: http://estoque:8000
       PARCEIRO_URL: http://parceiro:8000
       PLATAFORMA_URL: http://plataforma:8000
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
+      LIGA_MOMENTO_DIR: /momento
     command: ["sleep", "infinity"]
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     depends_on:
+      liga-dados:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
       kafka:
@@ -273,4 +292,5 @@ networks:
     name: jornada_dados_microsservicos_net
 
 volumes:
+  momento:
   pgdata:

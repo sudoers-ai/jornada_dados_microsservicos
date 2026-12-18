@@ -33,4 +33,4 @@ Antes de publicar ou de entrar no catálogo do app.
 
 ## Memória
 
-* [ ] O laboratório cabe numa máquina de **8 GB** (medido: ~0,6 GB em uso).
+* [ ] O laboratório cabe numa máquina de **8 GB** (estimado: ~2,5 GB de RAM em uso; ~2 GB de disco para as imagens da família).

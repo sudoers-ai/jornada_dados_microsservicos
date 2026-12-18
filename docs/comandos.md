@@ -9,7 +9,8 @@ Todo `make` é um atalho para comandos `docker`. `make ajuda` lista tudo.
 | Comando | O que faz |
 |---|---|
 | `make verificar` | confere Docker, portas (9600-9619) e memória antes de subir |
-| `make subir` | sobe os serviços (build na primeira vez) e espera ficarem prontos |
+| `make instalar` | baixa as imagens da família da Jornada (só na primeira vez) |
+| `make subir` | sobe os serviços (já instalados) e espera ficarem prontos |
 | `make status` | os serviços e o seu placar |
 | `make enderecos` | os endereços (OpenAPI) de cada serviço |
 | `make derruba` | para os containers, mantendo os dados |
@@ -18,6 +19,15 @@ Todo `make` é um atalho para comandos `docker`. `make ajuda` lista tudo.
 | `make logs s=pedido` | segue os logs de um serviço |
 | `make diagnostico` | junta tudo para o instrutor te ajudar |
 | `make psql` | abre o `psql` no banco |
+
+## Família e momento (as ferramentas e os dados da Liga)
+
+| Comando | O que faz |
+|---|---|
+| `make instalar` | baixa as imagens da família da Jornada (só na primeira vez) |
+| `make atualizar` | troca para uma versão nova (recusa com chamado aberto) |
+| `make restaurar-momento` | recarrega o catálogo e os clientes do momento original |
+| `make conferir-momento` | confere que o momento carregado bate com o do curso |
 
 ## A trilha
 
