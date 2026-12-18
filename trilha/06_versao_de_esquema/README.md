@@ -80,3 +80,9 @@ opcional.
 ---
 
 # ➡️ Continue em [trilha/07_resiliencia/README.md](../07_resiliencia/README.md)
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+<!-- videos:fim -->

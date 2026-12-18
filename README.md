@@ -131,11 +131,15 @@ Cortes rápidos sobre integração entre serviços, contratos e eventos.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **Eventos e tempo real**
 
 - [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
 <!-- videos:fim aprofundar -->
 
 ## 📚 Mais

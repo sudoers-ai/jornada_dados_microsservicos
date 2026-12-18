@@ -19,3 +19,11 @@ aparecem no serviço de pedido.
 
 O `422` é o contrato (OpenAPI) da API te avisando, ANTES de tocar no banco, que
 o corpo do pedido não está no formato combinado.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+<!-- videos:fim -->

@@ -20,6 +20,7 @@ compra mesmo com o pagamento fora: ele cobra depois.
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak) — corte rápido
 - [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
 <!-- videos:fim -->
 
