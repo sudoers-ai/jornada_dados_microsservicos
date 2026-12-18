@@ -24,3 +24,9 @@ entrou.
 É o **gate de qualidade** na fronteira entre o serviço e a plataforma: o
 contrato do evento (campos obrigatórios, tipos e faixas) vira uma verificação,
 e o dado que não respeita o contrato não contamina o lake.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38) — corte rápido
+<!-- videos:fim -->

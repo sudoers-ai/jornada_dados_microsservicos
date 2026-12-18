@@ -114,13 +114,29 @@ baixar que mude de um dia para o outro.
 ## 📺 Recursos complementares
 
 As aulas do canal [@TalkSudoers](https://www.youtube.com/@TalkSudoers) complementam esta
-disciplina. Nem toda etapa tem uma aula dedicada; cada roteiro aponta os vídeos da sua. A
-lista completa:
+disciplina. Nem toda etapa tem uma aula dedicada; cada roteiro mostra os vídeos da sua. Aqui
+ficam os cortes de apoio e as aulas para aprofundar.
 
-**Jornada Engenheiro de Dados**
-- [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=39) — etapa 3
-- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&amp;list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&amp;index=36) — etapa 3
-- [A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w&amp;list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&amp;index=6) — etapas 5 e 8
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre integração entre serviços, contratos e eventos.
+
+**Integração, contratos e eventos**
+
+- [Contrato de Dados  Evite Problemas e Colabore Melhor](https://www.youtube.com/shorts/34VocKcma38)
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**Eventos e tempo real**
+
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+<!-- videos:fim aprofundar -->
 
 ## 📚 Mais
 

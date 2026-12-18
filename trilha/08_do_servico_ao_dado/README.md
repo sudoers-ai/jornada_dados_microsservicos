@@ -18,9 +18,11 @@ contrário). O padrão **outbox** resolve: o pedido e o evento são gravados na
 **mesma transação** (a tabela `pedido.outbox`). Um publicador leva a outbox
 para o Kafka depois, com calma. Nenhum pedido gravado fica sem evento.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [A importância da ACID (Jornada Engenheiro de Dados)](https://www.youtube.com/watch?v=3GlHqI0LP9w&list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&index=6)
+- [Jornada Engenheiro de Dados 05 - A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
