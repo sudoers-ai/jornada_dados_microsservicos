@@ -5,7 +5,8 @@
 
 Deixa o ambiente no estado que a etapa pede e mostra, no fim, o numero que a
 etapa pergunta. Voce grava esse numero em respostas/e3.txt (make responder
-e=3 r=<valor>)."""
+e=3 r=<valor>).
+"""
 import sys
 
 from liga import acoes
