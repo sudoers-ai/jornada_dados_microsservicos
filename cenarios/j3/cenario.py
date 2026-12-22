@@ -41,5 +41,5 @@ def conferir(aberto_em):
     elif abs(total - sum(v * i for _, v, i in PEDIDOS)) < 0.001:
         r.append((False, "o total (R$ %.2f) conta o valor do pedido uma vez por item: esta inflado" % total))
     else:
-        r.append((False, "o total (R$ %.2f) nao bate com o esperado (R$ %.2f)" % (total, ESPERADO)))
+        r.append((False, "o total (R$ %.2f) ainda não bate com o faturamento dos pedidos (cada pedido uma vez)" % total))
     return r
