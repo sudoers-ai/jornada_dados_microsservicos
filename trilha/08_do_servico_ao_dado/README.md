@@ -75,7 +75,7 @@ sênior "O pedido existe, e o estoque não sabe" investiga.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `nao foram concluidos` | Rode `make passo e=8`. `make status` |
+| `não foram concluídos` | Rode `make passo e=8`. `make status` |
 | `so N dos 5 chegaram` | Espere a fila e `make conferir e=8` de novo |
 | `evento(s) presos na outbox` | O publicador está rodando? `make logs s=pedido` |
 | Travei de vez | `make gabarito e=8` |

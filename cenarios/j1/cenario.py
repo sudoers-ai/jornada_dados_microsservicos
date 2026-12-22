@@ -32,7 +32,7 @@ def conferir(aberto_em):
         raise Recusa("a tabela chamados.avisos_pendentes sumiu: abra o chamado de novo (make cenario c=j1)")
     pend = bd.consulta("SELECT pedido_id FROM chamados.avisos_pendentes ORDER BY pedido_id")
     if bd.um("SELECT to_regclass('chamados.avisos_enviados') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/j1.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/j1.py"))
         return r
     enviados = {e["pedido_id"]: e["status_http"] for e in
                 bd.consulta("SELECT pedido_id, status_http FROM chamados.avisos_enviados")}

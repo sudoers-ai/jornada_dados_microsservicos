@@ -76,7 +76,7 @@ fazendo o seu papel.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `os 3 pedidos ... nao foram concluidos` | Rode `make passo e=1`. O ambiente está no ar? `make status` |
+| `os 3 pedidos ... não foram concluídos` | Rode `make passo e=1`. O ambiente está no ar? `make status` |
 | `falta a sua resposta` | `make responder e=1 r=390` (ou `make gabarito e=1`) |
 | Travei de vez | `make gabarito e=1` roda o fluxo e grava a resposta por você |
 

@@ -69,7 +69,7 @@ na hora.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `os 2 pedidos ... nao falharam` | Rode `make passo e=2` |
+| `os 2 pedidos ... não falharam` | Rode `make passo e=2` |
 | `reserva(s) ficaram penduradas` | O pagamento voltou a ligar? Rode `make passo e=2` de novo |
 | Travei de vez | `make gabarito e=2` |
 

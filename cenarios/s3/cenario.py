@@ -42,7 +42,7 @@ def conferir(aberto_em):
         raise Recusa("a tabela chamados.eventos_contrato sumiu: abra o chamado de novo (make cenario c=s3)")
     total_eventos = bd.um("SELECT count(*) FROM chamados.eventos_contrato")
     if bd.um("SELECT to_regclass('chamados.lake_contrato') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/s3.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/s3.py"))
         return r
     no_lake = [l["pedido_id"] for l in bd.consulta("SELECT pedido_id FROM chamados.lake_contrato")]
     extras = [p for p in no_lake if p not in IDS_BONS]

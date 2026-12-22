@@ -34,7 +34,7 @@ def conferir(aberto_em):
     if bd.um("SELECT to_regclass('chamados.eventos_versao') IS NULL"):
         raise Recusa("a tabela chamados.eventos_versao sumiu: abra o chamado de novo (make cenario c=p3)")
     if bd.um("SELECT to_regclass('chamados.lake_versao') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/p3.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/p3.py"))
         return r
     linhas = bd.consulta("SELECT pedido_id, valor, cupom FROM chamados.lake_versao")
     no_lake = {l["pedido_id"]: l for l in linhas}

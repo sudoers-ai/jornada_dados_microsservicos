@@ -40,7 +40,7 @@ def conferir(aberto_em):
     fonte = {p["pedido_id"]: float(p["valor"]) for p in
              bd.consulta("SELECT pedido_id, valor FROM chamados.pedidos_fonte")}
     if bd.um("SELECT to_regclass('chamados.lake_entregue') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/s1.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/s1.py"))
         return r
     por_pedido = {l["pedido_id"]: l["n"] for l in bd.consulta(
         "SELECT pedido_id, count(*) AS n FROM chamados.lake_entregue GROUP BY pedido_id")}

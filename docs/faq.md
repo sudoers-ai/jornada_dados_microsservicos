@@ -15,7 +15,7 @@ Depois é rápido. O Kafka leva alguns segundos para ficar pronto; o
 Veja `make status`. Se algum serviço está parado, `make consertar`. O motivo de
 um serviço não subir aparece em `make logs s=<nome>`.
 
-**A conferência diz "ainda nao rodou" ou "nao foi concluido".**
+**A conferência diz "ainda não rodou" ou "ainda não foram concluídos".**
 A etapa precisa do fluxo rodado: `make passo e=N`. A prova olha o estado do
 ambiente, não o que você digitou.
 
