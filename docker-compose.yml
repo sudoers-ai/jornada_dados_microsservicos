@@ -11,7 +11,7 @@
 #   estoque      FastAPI: reserva o estoque
 #   parceiro     FastAPI: o parceiro externo, que recebe o aviso assinado
 #   plataforma   FastAPI: consome os eventos e grava na plataforma de dados
-#   lab          a caixa de ferramentas: onde rodam make conferir, gabarito e os testes;
+#   lab          a caixa de ferramentas: onde rodam make conferir e os testes;
 #                e quem le o catalogo de produtos e os clientes do momento (/momento)
 #
 # Imagens da FAMILIA da Jornada, travadas em liga.versao: um unico build para

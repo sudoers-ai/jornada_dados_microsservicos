@@ -158,7 +158,7 @@ def _resposta(rel, etapa):
     if r is None:
         rel.erro("falta a sua resposta em respostas/e%d.txt" % etapa,
                  "a pergunta: %s" % PERGUNTA[etapa],
-                 "grave com: make responder e=%d r=<valor>   (ou make gabarito e=%d)" % (etapa, etapa))
+                 "grave com: make responder e=%d r=<valor>" % etapa)
         return
     try:
         igual = int(float(r.replace(",", "."))) == esp

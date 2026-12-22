@@ -9,7 +9,7 @@ Antes de publicar ou de entrar no catálogo do app.
 * [ ] **Autocontido:** não depende de nenhum outro repositório no ar.
 * [ ] **100% Docker:** o aluno só precisa de Docker e `make`.
 * [ ] **Windows primeiro:** o guia do WSL2 ([windows.md](windows.md)) funciona.
-* [ ] **Passo a passo:** cada etapa tem roteiro, `make passo`, `make conferir` e `make gabarito`.
+* [ ] **Passo a passo:** cada etapa tem roteiro, `make passo` e `make conferir`.
 * [ ] **Portas em 127.0.0.1:** só a faixa 9600-9619, e só no `localhost`.
 * [ ] **Versões fixas:** imagens e bibliotecas com versão travada.
 * [ ] **Números exatos:** os dados são fixos; a conferência é a mesma em qualquer máquina.

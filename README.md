@@ -70,8 +70,9 @@ não contam na nota); as seis seguintes constroem as soluções e **contam**.
 
 Em cada etapa você **lê** o código do serviço, **roda** o fluxo (`make passo e=N`),
 **grava** a sua resposta (`make responder e=N r=...`) e **confere**
-(`make conferir e=N`). Travou? `make gabarito e=N` roda o fluxo e grava a
-resposta por você.
+(`make conferir e=N`).
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🚨 Os chamados do dia a dia
 
@@ -100,7 +101,7 @@ depois. Veja [cenarios/README.md](cenarios/README.md) e
 | `make subir` / `make derruba` / `make limpar` | sobe / para / apaga o ambiente |
 | `make status` / `make progresso` | onde eu parei / o placar |
 | `make conferir e=N` | a prova de uma etapa |
-| `make passo e=N` / `make responder e=N r=...` / `make gabarito e=N` | rodar / responder / destravar |
+| `make passo e=N` / `make responder e=N r=...` | rodar / responder |
 | `make cenario` / `make dica` / `make conferir c=` / `make rodar` | os chamados |
 | `make psql` / `make logs s=` / `make diagnostico` | banco / logs / diagnóstico |
 

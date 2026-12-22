@@ -71,7 +71,8 @@ na hora.
 |---|---|
 | `os 2 pedidos ... não falharam` | Rode `make passo e=2` |
 | `reserva(s) ficaram penduradas` | O pagamento voltou a ligar? Rode `make passo e=2` de novo |
-| Travei de vez | `make gabarito e=2` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
