@@ -69,7 +69,7 @@ quem envia.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `nao recebeu o aviso` | Rode `make passo e=4` |
+| `não recebeu o aviso` | Rode `make passo e=4` |
 | `nenhum aviso forjado foi recusado` | Rode `make passo e=4` de novo |
 | Travei de vez | `make gabarito e=4` |
 

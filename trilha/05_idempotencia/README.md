@@ -70,7 +70,7 @@ cobranças. A chave `evento_id` é o que transforma "pelo menos uma vez" em
 
 | O que apareceu | O que fazer |
 |---|---|
-| `ainda nao foi processado` | Rode `make passo e=5`. O Kafka está no ar? `make status` |
+| `ainda não foi processado` | Rode `make passo e=5`. O Kafka está no ar? `make status` |
 | `tem N cobrancas` | Rode `make passo e=5` de novo e confira |
 | Travei de vez | `make gabarito e=5` |
 

@@ -74,7 +74,7 @@ voltar. É o desacoplamento no tempo que a fila traz.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `nao foram recebidos` | Rode `make passo e=3`. O Kafka subiu? `make status` |
+| `não foram recebidos` | Rode `make passo e=3`. O Kafka subiu? `make status` |
 | `so N dos 3 ... concluido` | Espere alguns segundos (a fila está processando) e `make conferir e=3` de novo |
 | Travei de vez | `make gabarito e=3` |
 

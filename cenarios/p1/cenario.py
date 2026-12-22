@@ -33,16 +33,16 @@ def conferir(aberto_em):
     bons = bd.consulta("SELECT pedido_id FROM chamados.fila_avisos WHERE valor_total IS NOT NULL ORDER BY ordem")
     ruins = bd.consulta("SELECT pedido_id FROM chamados.fila_avisos WHERE valor_total IS NULL")
     if bd.um("SELECT to_regclass('chamados.avisos_saida') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/p1.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/p1.py"))
         return r
     saida = {e["pedido_id"]: e["status_http"] for e in
              bd.consulta("SELECT pedido_id, status_http FROM chamados.avisos_saida")}
     parados = [b["pedido_id"] for b in bons if saida.get(b["pedido_id"]) != 200]
     if parados:
-        r.append((False, "%d de %d avisos bons ainda nao sairam: a fila entupiu na mensagem ruim"
+        r.append((False, "%d de %d avisos bons ainda não saíram: a fila entupiu na mensagem ruim"
                   % (len(parados), len(bons))))
         return r
-    r.append((True, "os %d avisos bons sairam (todos com 200)" % len(bons)))
+    r.append((True, "os %d avisos bons saíram (todos com 200)" % len(bons)))
     faltam = []
     for b in bons:
         try:

@@ -38,7 +38,7 @@ def conferir(aberto_em):
         raise Recusa("a tabela chamados.lote_reservas sumiu: abra o chamado de novo (make cenario c=s2)")
     total = bd.um("SELECT count(*) FROM chamados.lote_reservas")
     if bd.um("SELECT to_regclass('chamados.lote_resultado') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/s2.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/s2.py"))
         return r
     processados = bd.um("SELECT count(*) FROM chamados.lote_resultado")
     if processados != total:

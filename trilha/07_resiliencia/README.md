@@ -67,7 +67,7 @@ por culpa de um vizinho. O disjuntor é o que corta esse contágio.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `o disjuntor ... nao abriu` | Rode `make passo e=7` |
+| `o disjuntor ... não abriu` | Rode `make passo e=7` |
 | `o servico de pedido nao respondeu` | `make status`; se preciso, `make consertar` |
 | Travei de vez | `make gabarito e=7` |
 

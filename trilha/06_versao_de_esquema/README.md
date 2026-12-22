@@ -66,7 +66,7 @@ opcional.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `ainda nao chegou a plataforma` | Rode `make passo e=6`. `make status` |
+| `ainda não chegou à plataforma` | Rode `make passo e=6`. `make status` |
 | `deveria ter as versoes 1 e 2` | Recrie os serviços: `make consertar` |
 | Travei de vez | `make gabarito e=6` |
 

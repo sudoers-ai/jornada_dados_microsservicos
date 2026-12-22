@@ -29,7 +29,7 @@ def conferir(aberto_em):
     if bd.um("SELECT to_regclass('chamados.eventos_itens') IS NULL"):
         raise Recusa("a tabela chamados.eventos_itens sumiu: abra o chamado de novo (make cenario c=j3)")
     if bd.um("SELECT to_regclass('chamados.faturamento') IS NULL"):
-        r.append((False, "o script ainda nao rodou: rode make rodar f=chamados/j3.py"))
+        r.append((False, "o script ainda não rodou: rode make rodar f=chamados/j3.py"))
         return r
     total = bd.um("SELECT total FROM chamados.faturamento LIMIT 1")
     if total is None:
