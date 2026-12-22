@@ -1,5 +1,6 @@
 # 🛰️ Liga Sudoers — Microsserviços e integração por API e eventos
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «Quando o pagamento cai, tudo para».** Você separa os serviços e faz o pedido virar evento confiável, que chega ao parceiro e ao lago sem se perder nem duplicar.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_microsservicos) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados** · Módulo 3
 >
