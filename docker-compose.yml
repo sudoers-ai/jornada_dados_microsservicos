@@ -71,8 +71,12 @@ services:
       CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
       # um no de aula: 512 MB de heap bastam e cabem numa maquina de 8 GB
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+      # sem isto os eventos ficam em /tmp do container e o make derruba os apaga
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
     ports:
       - "127.0.0.1:${PORTA_KAFKA:-9607}:9092"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
       interval: 10s
@@ -294,3 +298,4 @@ networks:
 volumes:
   momento:
   pgdata:
+  kafkadata:
