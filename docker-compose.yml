@@ -68,6 +68,8 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       KAFKA_NUM_PARTITIONS: 1
+      # sem prazo: o pedido que ficou na fila continua la, mesmo que o aluno volte semanas depois
+      KAFKA_LOG_RETENTION_HOURS: "-1"
       CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
       # um no de aula: 512 MB de heap bastam e cabem numa maquina de 8 GB
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
