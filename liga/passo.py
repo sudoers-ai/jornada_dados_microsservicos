@@ -5,7 +5,7 @@
 
 Deixa o ambiente no estado que a etapa pede e mostra, no fim, o numero que a
 etapa pergunta. Voce grava esse numero em respostas/e3.txt (make responder
-e=3 r=<valor>). Para rodar o fluxo E ja gravar a resposta: make gabarito e=3.
+e=3 r=<valor>).
 """
 import sys
 

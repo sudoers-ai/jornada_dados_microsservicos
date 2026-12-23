@@ -89,6 +89,22 @@ for d in pastas_trilha:
         if int(m.group(1)) != ESPERADO.get(n):
             erros.append("%s: resposta %s, mas liga/conferir.py espera %s" % (readme, m.group(1), ESPERADO.get(n)))
 
+# o gabarito da trilha fica so no repositorio privado de provas -----------
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas
+                  if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        _rel = os.path.relpath(os.path.join(_raiz, _n), RAIZ)
+        if any(p.startswith("gabarito") for p in _rel.split(os.sep)):
+            erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
+        elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
+            with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+                if re.search(r"make +gabarit[o]", _fh.read()):
+                    erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
+with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
+    if re.search(r"^gabarit[o][\w-]*:", _fh.read(), re.M):
+        erros.append("Makefile: o alvo de gabarito voltou ao curso")
+
 print("links: %d   comandos make: %d   respostas: %d   etapas: %d" % (n_links, n_make, n_num, n_etapas))
 for e in erros:
     print("%s❌%s %s" % (R, F, e))

@@ -76,7 +76,8 @@ voltar. É o desacoplamento no tempo que a fila traz.
 |---|---|
 | `não foram recebidos` | Rode `make passo e=3`. O Kafka subiu? `make status` |
 | `so N dos 3 ... concluido` | Espere alguns segundos (a fila está processando) e `make conferir e=3` de novo |
-| Travei de vez | `make gabarito e=3` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

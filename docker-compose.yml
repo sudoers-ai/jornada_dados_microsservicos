@@ -11,7 +11,7 @@
 #   estoque      FastAPI: reserva o estoque
 #   parceiro     FastAPI: o parceiro externo, que recebe o aviso assinado
 #   plataforma   FastAPI: consome os eventos e grava na plataforma de dados
-#   lab          a caixa de ferramentas: onde rodam make conferir, gabarito e os testes;
+#   lab          a caixa de ferramentas: onde rodam make conferir e os testes;
 #                e quem le o catalogo de produtos e os clientes do momento (/momento)
 #
 # Imagens da FAMILIA da Jornada, travadas em liga.versao: um unico build para
@@ -68,11 +68,17 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       KAFKA_NUM_PARTITIONS: 1
+      # sem prazo: o pedido que ficou na fila continua la, mesmo que o aluno volte semanas depois
+      KAFKA_LOG_RETENTION_HOURS: "-1"
       CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
       # um no de aula: 512 MB de heap bastam e cabem numa maquina de 8 GB
       KAFKA_HEAP_OPTS: "-Xmx512M -Xms256M"
+      # sem isto os eventos ficam em /tmp do container e o make derruba os apaga
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
     ports:
       - "127.0.0.1:${PORTA_KAFKA:-9607}:9092"
+    volumes:
+      - kafkadata:/var/lib/kafka/data
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
       interval: 10s
@@ -294,3 +300,4 @@ networks:
 volumes:
   momento:
   pgdata:
+  kafkadata:

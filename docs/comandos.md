@@ -36,7 +36,6 @@ Todo `make` é um atalho para comandos `docker`. `make ajuda` lista tudo.
 | `make passo e=3` | roda o fluxo de referência da etapa e mostra o resultado |
 | `make responder e=3 r=3` | grava a sua resposta da etapa |
 | `make conferir e=3` | a prova da etapa (ou `make conferir` para todas) |
-| `make gabarito e=3` | roda o fluxo e grava a resposta certa, para destravar |
 | `make progresso` | o seu placar |
 
 ## Os chamados

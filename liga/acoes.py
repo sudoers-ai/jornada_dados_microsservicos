@@ -3,7 +3,7 @@
 
 Cada acao(N) exercita o ambiente do jeito que a etapa pede e deixa um ESTADO
 deterministico (os mesmos pedidos, os mesmos numeros, em qualquer maquina).
-E o que o 'make passo e=N' roda e o que o 'make gabarito e=N' roda por voce.
+E o que o 'make passo e=N' roda.
 
 Os pedidos tem ids fixos (e3-01, e3-02 ...) e valores fixos: rodar de novo nao
 muda nada (ON CONFLICT nos servicos). Cada acao devolve (observacoes, resposta):

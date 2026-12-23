@@ -77,8 +77,9 @@ fazendo o seu papel.
 | O que apareceu | O que fazer |
 |---|---|
 | `os 3 pedidos ... não foram concluídos` | Rode `make passo e=1`. O ambiente está no ar? `make status` |
-| `falta a sua resposta` | `make responder e=1 r=390` (ou `make gabarito e=1`) |
-| Travei de vez | `make gabarito e=1` roda o fluxo e grava a resposta por você |
+| `falta a sua resposta` | `make responder e=1 r=390` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

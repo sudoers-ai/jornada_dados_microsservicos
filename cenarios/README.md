@@ -21,7 +21,7 @@ dois fora do git. O que o chamado cria fica no schema `chamados` do banco; cada
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` (da trilha) não fecha chamado.
+* **Nenhum atalho resolve.**
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o problema não foi criado.
 * **A conferência prova de verdade:** o j1 confirma com o próprio parceiro que o aviso chegou; o j2, que o pedido entrou na API.
 * **A última linha diz o que falta,** em português: é ela que a Jornada mostra.

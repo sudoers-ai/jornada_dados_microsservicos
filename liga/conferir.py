@@ -158,7 +158,11 @@ def _resposta(rel, etapa):
     if r is None:
         rel.erro("falta a sua resposta em respostas/e%d.txt" % etapa,
                  "a pergunta: %s" % PERGUNTA[etapa],
-                 "grave com: make responder e=%d r=<valor>   (ou make gabarito e=%d)" % (etapa, etapa))
+                 "grave com: make responder e=%d r=<valor>" % etapa,
+                 "🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.",
+                 "Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia" % etapa,
+                 "no privado ao entrar na Liga): cole essa saída e marque o Oráculo.",
+                 "Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.")
         return
     try:
         igual = int(float(r.replace(",", "."))) == esp

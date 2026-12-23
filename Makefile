@@ -32,7 +32,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 
 .PHONY: ajuda verificar instalar subir status derruba limpar logs consertar diagnostico enderecos psql \
-        conferir passo responder gabarito progresso cenario dica cenarios rodar \
+        conferir passo responder progresso cenario dica cenarios rodar \
         testar-trilha testar-cenarios testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -98,10 +98,6 @@ responder:   ## grava a sua resposta de uma etapa (make responder e=3 r=3)
 	@test -n "$(e)" || (echo "uso: make responder e=<etapa> r=<valor>" && exit 1)
 	@$(LAB) -m liga.responder $(e) "$(r)"
 
-gabarito:    ## roda o fluxo e grava a resposta certa, para destravar (make gabarito e=3)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@$(LAB) -m liga.gabarito $(e)
-
 progresso:   ## o seu placar na trilha
 	@$(LAB) -m liga.progresso
 
@@ -122,8 +118,9 @@ rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
 	@$(LAB) -c "import runpy; runpy.run_path('$(f)', run_name='__main__')"
 
 # -------------------------------------------------------------- manutencao
-testar-trilha:   ## (manutencao) roda a trilha do zero e confere as etapas
-	@$(LAB) tests/testar_trilha.py
+testar-trilha:   ## (manutencao) roda a trilha do zero e confere as etapas (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-trilha SOLUCOES=<pasta das solucoes>" && exit 1)
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(LAB) tests/testar_trilha.py
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
@@ -132,6 +129,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs:     ## (manutencao) sentinela da familia + links, comandos e numeros da documentacao
 	@python3 checar_familia.py
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_voltar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # -------------------------------------------------------- provas (publico/privado)
@@ -150,6 +148,6 @@ testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito
 testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
-	@$(LAB) tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(LAB) tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(LAB) tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

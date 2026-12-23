@@ -7,7 +7,8 @@ Ferramenta de quem MANTEM o repositorio (roda no container lab):
 
 Zera o estado (as tabelas dos servicos e as respostas), e entao, para cada
 etapa, na ordem: confere que a prova FALHA antes (nada feito), roda o gabarito
-(o fluxo de referencia + a resposta) e confere que a prova PASSA depois.
+(o fluxo de referencia + a resposta, que so existe no
+repositorio privado de provas) e confere que a prova PASSA depois.
 """
 import os
 import sys
@@ -17,7 +18,6 @@ sys.path.insert(0, RAIZ)
 
 from liga.conferir import conferiu                 # noqa: E402
 from liga.etapas import ETAPAS                      # noqa: E402
-from liga.gabarito import aplicar                   # noqa: E402
 from liga.nucleo import C, F, R, V, RESPOSTAS       # noqa: E402
 from servicos.comum import bd                       # noqa: E402
 
@@ -38,6 +38,8 @@ def zerar():
 
 def main():
     so_reprova = "--so-reprova" in sys.argv
+    if not so_reprova:
+        from liga.gabarito import aplicar     # vem do repositorio privado
     zerar()
     for n, nome, _, _ in ETAPAS:
         if conferiu(n):
