@@ -254,4 +254,7 @@ def main(args):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    # com python -m este arquivo é o __main__: chama o main do liga.cenarios, o mesmo
+    # que os cenários importam, para a Recusa deles cair no "except Recusa"
+    from liga import cenarios
+    sys.exit(cenarios.main(sys.argv[1:]))
